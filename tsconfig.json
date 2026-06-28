@@ -1,0 +1,26 @@
+{
+  // TypeORM 依赖装饰器与元数据反射，以下三项是必须开启的
+  "compilerOptions": {
+    "target": "ES2021", // 编译目标。TypeORM 1.x 要求 ES2021+ 以支持现代语法
+    "module": "node16", // 模块系统。配合 moduleResolution:node16；在 type=commonjs 下仍输出 CommonJS
+    "moduleResolution": "node16", // 模块解析策略。TS6.0 已废弃旧的 "node"(=node10)，改用 "node16"，与 commonjs 兼容且面向未来
+    "outDir": "./dist", // 编译输出目录
+    "rootDir": "./src", // 源码根目录
+
+    // ===== TypeORM 关键配置：缺一不可 =====
+    "experimentalDecorators": true, // 开启装饰器语法支持（@Entity、@Column 等）
+    "emitDecoratorMetadata": true, // 让装饰器能读取到类型元数据（reflect-metadata 依赖）
+    "strictPropertyInitialization": false, // 关闭“属性必须初始化”检查，实体属性由 ORM 赋值
+
+    // ===== 通用严格与互操作配置 =====
+    "strict": true, // 开启严格模式
+    "esModuleInterop": true, // 允许 import x from 'cjs' 的默认导入写法
+    "types": ["node"], // 显式加载 @types/node，保证 ts-node 单文件运行时也能识别 process 等全局对象
+    "skipLibCheck": true, // 跳过 .d.ts 的类型检查，加快编译
+    "forceConsistentCasingInFileNames": true, // 文件名大小写一致性检查
+    "declaration": false,
+    "sourceMap": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
